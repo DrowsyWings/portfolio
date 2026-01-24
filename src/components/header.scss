@@ -1,14 +1,17 @@
 .header {
-padding: 2em 1em 2em;
-max-width: 1260px;
+  padding: 2em 1em 2em;
+  max-width: 1260px;
 }
 
 .navigation {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 4.5rem;
+
   @media (max-width: 768px) {
     justify-content: center;
+    gap: 2rem;
   }
 }
 
@@ -21,5 +24,15 @@ max-width: 1260px;
 
   &:hover {
     color: #7795f8;
+  }
+}
+
+[data-theme='dark'] {
+  .nav-link {
+    color: #a0aec0;
+
+    &:hover {
+      color: #7795f8;
+    }
   }
 }

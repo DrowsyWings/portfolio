@@ -1,0 +1,34 @@
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: #5a5d7a;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+  border-radius: 4px;
+
+  &:hover {
+    color: #7795f8;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+[data-theme='dark'] .theme-toggle {
+  color: #a0aec0;
+
+  &:hover {
+    color: #7795f8;
+  }
+}

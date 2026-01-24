@@ -46,7 +46,7 @@ const Terminal: React.FC = () => {
             [
             "<a href="mailto:anishtak282@gmail.com">anishtak282@gmail.com</a>",{" "}
             "<a
-              href="https://www.linkedin.com/in/anish-tak-28a984287/"
+              href="https://www.linkedin.com/in/anish-tak/"
               target="_blank"
               rel="noreferrer"
             >

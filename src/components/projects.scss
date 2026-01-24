@@ -1,5 +1,7 @@
 .projects-section {
   padding: 4rem 0;
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
 
   @media (max-width: 1024px) {
     padding: 3.5rem 0;
@@ -34,10 +36,11 @@
 
 .projects-title {
   font-weight: 400;
-  color: #4a5568;
+  color: var(--text-primary);
   margin-bottom: 1rem;
   font-family: inherit;
   font-size: 2rem;
+  transition: color 0.3s ease;
 
   @media (max-width: 1024px) {
     font-size: 1.85rem;

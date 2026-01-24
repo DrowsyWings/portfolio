@@ -1,12 +1,12 @@
 .contact-section {
-  background-color: #f8f9fa;
+  background-color: var(--bg-primary);
   padding: 4rem 0 6rem;
   text-align: center;
-  
+  transition: background-color 0.3s ease;
+
   @media (max-width: 1024px) {
     padding: 3.5rem 0 5rem;
   }
-
 }
 
 .contact-container {
@@ -21,10 +21,11 @@
 
 .contact-title {
   font-weight: 400;
-  color: #4a5568;
+  color: var(--text-primary);
   margin-bottom: 1rem;
   font-family: inherit;
   font-size: 2rem;
+  transition: color 0.3s ease;
 }
 
 .title-underline {
@@ -51,20 +52,20 @@
 }
 
 .contact-link {
-  color: #4a5568;
+  color: var(--text-primary);
   text-decoration: none;
   font-size: 1.1rem;
   transition: color 0.2s ease;
   font-family: inherit;
-  
+
   &:hover {
-    color: #7795f8;
+    color: var(--accent-hover);
   }
-  
+
   &.github-link {
     display: flex;
     align-items: center;
-    
+
     .github-icon {
       font-size: 1.2rem;
     }
@@ -72,9 +73,10 @@
 }
 
 .separator {
-  color: #a0aec0;
+  color: var(--text-tertiary);
   font-size: 1.1rem;
   user-select: none;
+  transition: color 0.3s ease;
 
   // @media (max-width: 768px) {
   //   display: none;
