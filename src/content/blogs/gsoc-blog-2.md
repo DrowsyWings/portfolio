@@ -28,7 +28,7 @@ The structure is pretty similar to the already present `/blog/` folder; to add a
 
 The idea behind this was to make the site feel more welcoming by showcasing success stories of contributors who started out as mentees.
 
-![mentee_card.png](/images/mentee_card.png)
+![mentee_card.png](/mentee_card.png)
 
 ---
 
@@ -44,7 +44,7 @@ So I added light mode support for all the three new pages:
 
 After fixing the styles, both dark and light modes now work great.
 
-![light_mode.png](/images/light_mode.png)
+![light_mode.png](/light_mode.png)
 ***One of the new pages in light mode after fix***
 
 ---
@@ -86,9 +86,9 @@ The responsiveness part took another week to sort out. For now, the homepage sti
 
 I had to split the screenshot into three parts since the full page was too tall. If you want to see the complete image, here’s the [link](https://invent.kde.org/-/project/22481/uploads/e981c0a665dc815e0f79ed59ce0f81ec/Screenshot_2025-08-24_at_22-36-56_KDE_Mentorship_-_KDE_Mentorship.png).
 
-![homepage1.png](/images/homepage_1.png)
-![homepage2.png](/images/homepage_2.png)
-![homepage3.png](/images/homepage_3.png)
+![homepage1.png](/homepage_1.png)
+![homepage2.png](/homepage_2.png)
+![homepage3.png](/homepage_3.png)
 
 ---
 

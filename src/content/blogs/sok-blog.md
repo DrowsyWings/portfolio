@@ -4,8 +4,6 @@ date: "2025-03-16"
 tags: ["SoK", "Python", "Kirigami"]
 ---
 
-> Original Blog link: https://drowsywings.github.io/sok25.html
-
 ### Introduction
 
 One of the biggest obstacles for users switching  to Linux is choosing the right distribution.

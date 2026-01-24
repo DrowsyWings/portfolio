@@ -30,7 +30,7 @@ In the first week I focused on understanding the higher level structure of possi
 
 Once the mind map looked good, I created the dummy pages in the repo with titles and placeholder content, which gave a navigable version of the site.
 
-![mentorship_website_mindmap.png](/images/mentorship_website_mindmap.png)
+![mentorship_website_mindmap.png](/mentorship_website_mindmap.png)
 
 ### Week 2: Card Template
 
@@ -38,7 +38,7 @@ In the second week, I worked on building a reusable course_card component. A sma
 
 In further weeks, these instructions might be directly embedded from develop.kde.org or written on the site itself. The goal was to build a flexible card component that could be used in multiple contexts in future
 
-![course_card.png](/images/course_card.png)
+![course_card.png](/course_card.png)
 
 ### Week 3 + 4: Get Involved Pathway
 
