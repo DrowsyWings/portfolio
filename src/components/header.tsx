@@ -8,7 +8,6 @@ const Header: React.FC = () => {
   const isHome = location.pathname === '/';
 
   return (
-    <>
     <header className="header">
       <nav className="navigation">
         {isHome ? (
@@ -27,7 +26,6 @@ const Header: React.FC = () => {
         <ThemeToggle />
       </nav>
     </header>
-    </>
   );
 };
 

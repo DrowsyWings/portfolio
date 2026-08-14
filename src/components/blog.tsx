@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getAllBlogs } from '../blogs/blogLoader';
 import type { Blog as BlogType } from '../blogs/blog';
 import BlogCard from './blogCard';
+import Reveal from './Reveal';
 import SEO from './SEO';
 import StructuredData from './StructuredData';
 import './blog.scss';
@@ -57,16 +58,18 @@ const Blog: React.FC = () => {
       />
 
       <div className="blog-container">
-        <div className="blog-header">
+        <Reveal className="blog-header">
           <h2 className="blog-title">Blog</h2>
           <div className="title-underline"></div>
           <p className="blog-subtitle">Thoughts, tutorials, and experiences from my journey</p>
-        </div>
+        </Reveal>
 
         <div className="blog-list">
           {blogs.length > 0 ? (
-            blogs.map((blog) => (
-              <BlogCard key={blog.id} blog={blog} />
+            blogs.map((blog, index) => (
+              <Reveal key={blog.id} delay={Math.min(index, 3) * 80}>
+                <BlogCard blog={blog} />
+              </Reveal>
             ))
           ) : (
             <p className="no-blogs">No blog posts yet. Check back soon!</p>

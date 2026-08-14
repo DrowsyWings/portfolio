@@ -1,5 +1,6 @@
 import React from 'react';
 import ProjectCard from './projectCard';
+import Reveal from './Reveal';
 import { projectsData } from '../projects/project';
 import './projects.scss';
 
@@ -18,22 +19,23 @@ export interface ProjectData {
 const Projects: React.FC = () => {
   return (
     <section id="projects" className="projects-section">
-      <div className="projects-header">
+      <Reveal className="projects-header">
         <h2 className="projects-title">Projects</h2>
         <div className="title-underline"></div>
-      </div>
+      </Reveal>
 
       <div className="projects-container">
-        {projectsData.map(proj => (
-          <ProjectCard
-            title={proj.title}
-            description={proj.description}
-            skills={proj.skills}
-            links={proj.links}
-            image={proj.image}
-            imageAlt={proj.imageAlt}
-            key={proj.title}
-          />
+        {projectsData.map((proj, index) => (
+          <Reveal key={proj.title} delay={Math.min(index, 3) * 80}>
+            <ProjectCard
+              title={proj.title}
+              description={proj.description}
+              skills={proj.skills}
+              links={proj.links}
+              image={proj.image}
+              imageAlt={proj.imageAlt}
+            />
+          </Reveal>
         ))}
       </div>
     </section>
