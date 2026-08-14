@@ -67,7 +67,7 @@ const Blog: React.FC = () => {
         <div className="blog-list">
           {blogs.length > 0 ? (
             blogs.map((blog, index) => (
-              <Reveal key={blog.id} delay={Math.min(index, 3) * 80}>
+              <Reveal key={blog.id} delay={Math.min(index, 3) * 60}>
                 <BlogCard blog={blog} />
               </Reveal>
             ))

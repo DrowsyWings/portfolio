@@ -26,7 +26,7 @@ const Projects: React.FC = () => {
 
       <div className="projects-container">
         {projectsData.map((proj, index) => (
-          <Reveal key={proj.title} delay={Math.min(index, 3) * 80}>
+          <Reveal key={proj.title} delay={Math.min(index, 3) * 60}>
             <ProjectCard
               title={proj.title}
               description={proj.description}
