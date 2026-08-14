@@ -1,5 +1,5 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import './App.scss';
 import Header from './components/header';
 import Terminal from './components/terminal';
@@ -44,9 +44,29 @@ const HomePage: React.FC = () => {
   );
 };
 
+const ScrollToHash: React.FC = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // Wait for the target route's content to mount before scrolling.
+    const raf = requestAnimationFrame(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, hash]);
+
+  return null;
+};
+
 function App() {
   return (
     <div className="App">
+      <ScrollToHash />
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
