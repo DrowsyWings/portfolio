@@ -1,7 +1,64 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './terminal.scss';
 
+const introLines = [
+  'Student by enrollment, developer by trial.',
+  'I create, crash, debug, and deploy',
+  'Open-source contributor by choice.',
+];
+
+const useTypewriter = (lines: string[], speed = 38, lineDelay = 350) => {
+  const [displayed, setDisplayed] = useState<string[]>(() => lines.map(() => ''));
+  const [activeLine, setActiveLine] = useState(0);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReduced) {
+      setDisplayed(lines);
+      setActiveLine(lines.length);
+      setDone(true);
+      return;
+    }
+
+    let line = 0;
+    let char = 0;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      if (line >= lines.length) {
+        setDone(true);
+        return;
+      }
+      setActiveLine(line);
+      if (char <= lines[line].length) {
+        const current = lines[line].slice(0, char);
+        setDisplayed(prev => {
+          const next = [...prev];
+          next[line] = current;
+          return next;
+        });
+        char += 1;
+        timer = setTimeout(tick, speed);
+      } else {
+        line += 1;
+        char = 0;
+        timer = setTimeout(tick, lineDelay);
+      }
+    };
+
+    timer = setTimeout(tick, 400);
+    return () => clearTimeout(timer);
+  }, [lines, speed, lineDelay]);
+
+  return { displayed, activeLine, done };
+};
+
 const Terminal: React.FC = () => {
+  const { displayed, activeLine, done } = useTypewriter(introLines);
+
   return (
     <div className="terminal-container">
       <div className="hero-section">
@@ -14,9 +71,14 @@ const Terminal: React.FC = () => {
         </div>
 
         <div className="hero-content">
-          <p className="intro-line">Student by enrollment, developer by trial.</p>
-          <p className="intro-line">I create, crash, debug, and deploy</p>
-          <p className="intro-line">Open-source contributor by choice.</p>
+          {introLines.map((_, i) => (
+            <p className="intro-line" key={i}>
+              {displayed[i] || ' '}
+              {!done && activeLine === i && (
+                <span className="type-cursor">█</span>
+              )}
+            </p>
+          ))}
         </div>
       </div>
 
@@ -98,7 +160,7 @@ const Terminal: React.FC = () => {
           <div className="terminal-line value">
             [
             <span className="string">"ricing"</span>,{" "}
-            <span className="string">"distro-hoping"</span>,{" "}
+            <span className="string">"distro-hopping"</span>,{" "}
             <span className="string">"badminton"</span>,{" "}
             <span className="string">"traveling"</span>
             ]
