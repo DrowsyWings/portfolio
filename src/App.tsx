@@ -27,8 +27,8 @@ const HomePage: React.FC = () => {
         type="Person"
         name={siteTitle}
         url={siteUrl}
-        jobTitle="Web Developer"
-        description="Web developer and software engineer"
+        jobTitle="Software Engineer"
+        description="Software engineer and open-source contributor"
         sameAs={[
           'https://github.com/DrowsyWings',
           'https://www.linkedin.com/in/anish-tak/',
