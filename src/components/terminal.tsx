@@ -229,8 +229,8 @@ const commands: Record<string, Command> = {
       </div>
     ),
   },
-  neofetch: {
-    desc: 'system info, obviously',
+  fastfetch: {
+    desc: 'rip neofetch, long live fastfetch',
     run: () => (
       <pre className="neofetch">
         <span className="property">drowsy@portfolio</span>
@@ -255,6 +255,17 @@ interface HistoryEntry {
   command: string;
   output: React.ReactNode;
 }
+
+const longestCommonPrefix = (words: string[]): string => {
+  if (words.length === 0) return '';
+  let prefix = words[0];
+  for (const word of words.slice(1)) {
+    while (!word.startsWith(prefix)) {
+      prefix = prefix.slice(0, -1);
+    }
+  }
+  return prefix;
+};
 
 let entryId = 0;
 
@@ -307,6 +318,39 @@ const Terminal: React.FC = () => {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       runCommand(input);
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const prefix = input.trim().toLowerCase();
+      if (!prefix) return;
+      const matches = Object.keys(commands).filter(name =>
+        name.startsWith(prefix)
+      );
+      if (matches.length === 1) {
+        setInput(matches[0]);
+      } else if (matches.length > 1) {
+        const common = longestCommonPrefix(matches);
+        if (common.length > prefix.length) {
+          setInput(common);
+        } else {
+          // At a branch point: list the candidates, shell-style.
+          setEntries(prev => [
+            ...prev,
+            {
+              id: entryId++,
+              command: input.trim(),
+              output: (
+                <div className="terminal-line">
+                  {matches.map(m => (
+                    <span className="property completion-option" key={m}>
+                      {m}
+                    </span>
+                  ))}
+                </div>
+              ),
+            },
+          ]);
+        }
+      }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (cmdHistory.length === 0) return;
@@ -388,7 +432,7 @@ const Terminal: React.FC = () => {
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="type 'help'"
+              placeholder="type 'help' · Tab to autocomplete"
               aria-label="terminal command input"
               autoComplete="off"
               autoCapitalize="off"
